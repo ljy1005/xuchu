@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虎痴传 · 许褚</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1116; --ink2:#161a21; --paper:#e9dcc3; --paper2:#d9c8a6;
+  --verm:#b3372b; --verm2:#8f2a20; --gold:#c9a23f; --gold2:#8f7326;
+  --jade:#5fa58a; --txt:#e8e2d2; --dim:#9a937f;
+  --disp:'Ma Shan Zheng','Kaiti SC','STKaiti','KaiTi',serif;
+  --body:'Noto Serif SC','Songti SC','SimSun',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:var(--ink);color:var(--txt);font-family:var(--body);font-size:16px}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* ===== 环境背景 ===== */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 108%,#3a1712 0%,#1c1310 34%,#12141a 62%,#0b0d12 100%)}
+#bg .glow{position:absolute;left:50%;bottom:-18%;width:140vw;height:50vh;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(179,55,43,.28),transparent 70%);filter:blur(8px)}
+.mtn{position:absolute;left:-6%;right:-6%;bottom:0;height:46vh;opacity:.9}
+.mtn.m1{background:linear-gradient(#1a1e27,#14171e);
+  clip-path:polygon(0 78%,7% 60%,13% 70%,22% 46%,30% 64%,38% 40%,47% 62%,55% 34%,63% 58%,72% 44%,80% 62%,88% 50%,100% 68%,100% 100%,0 100%);
+  animation:drift 90s linear infinite alternate}
+.mtn.m2{height:30vh;background:linear-gradient(#0e1015,#0a0c10);
+  clip-path:polygon(0 66%,9% 48%,18% 62%,28% 38%,39% 58%,50% 30%,60% 55%,71% 42%,82% 60%,92% 46%,100% 58%,100% 100%,0 100%);
+  animation:drift 60s linear infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+.mist{position:absolute;height:12vh;width:70vw;border-radius:50%;filter:blur(28px);
+  background:rgba(220,205,170,.05);animation:mist 26s ease-in-out infinite}
+.mist.a{top:38%;left:-10%}.mist.b{top:56%;left:30%;animation-delay:-13s;animation-duration:34s}
+@keyframes mist{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(14vw);opacity:1}}
+#embers{position:absolute;inset:0}
+.ember{position:absolute;bottom:-12px;width:4px;height:4px;border-radius:50%;
+  background:#e88f3f;box-shadow:0 0 8px 2px rgba(232,143,63,.5);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}8%{opacity:.9}
+  100%{transform:translateY(-105vh) translateX(6vw);opacity:0}}
+
+/* ===== 画面 ===== */
+#app{position:fixed;inset:0;z-index:2}
+.scr{position:absolute;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex;animation:fadescr .6s ease}
+@keyframes fadescr{from{opacity:0}to{opacity:1}}
+
+/* ===== 标题 ===== */
+#scr-title{align-items:center;justify-content:center;text-align:center;overflow:auto}
+.t-frame{position:relative;padding:44px 72px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.t-frame::before,.t-frame::after{content:'';position:absolute;left:8%;right:8%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.t-frame::before{top:10px}.t-frame::after{bottom:10px}
+.t-row{display:flex;align-items:flex-start;gap:34px}
+.t-title{font-family:var(--disp);font-weight:400;font-size:clamp(64px,11vh,116px);line-height:.95;
+  color:var(--paper);letter-spacing:.06em;text-shadow:0 0 34px rgba(201,162,63,.28),0 4px 0 #000;
+  writing-mode:vertical-rl;animation:tGlow 4s ease-in-out infinite}
+@keyframes tGlow{0%,100%{text-shadow:0 0 26px rgba(201,162,63,.2),0 4px 0 #000}50%{text-shadow:0 0 46px rgba(233,120,60,.42),0 4px 0 #000}}
+.t-seal{width:74px;height:74px;background:linear-gradient(160deg,#c2453a,var(--verm2));color:#f5ead2;
+  font-family:var(--disp);font-size:32px;line-height:1.05;display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;padding:8px 4px;border-radius:6px;transform:rotate(-4deg) translateY(10px);
+  box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 0 0 2px rgba(245,234,210,.35)}
+.t-side{writing-mode:vertical-rl;font-family:'ZCOOL XiaoWei',var(--disp);color:var(--gold);
+  letter-spacing:.5em;font-size:15px;opacity:.9;padding-top:6px}
+.t-sub{color:var(--dim);font-size:15px;letter-spacing:.14em;margin-top:2px}
+.t-if{color:#d98a4a;font-size:13px;letter-spacing:.2em;animation:blink 2.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.55}50%{opacity:1}}
+.t-menu{display:flex;flex-direction:column;gap:11px;margin-top:14px;min-width:300px}
+.btn-banner{position:relative;border:1px solid var(--gold2);color:var(--paper);
+  background:linear-gradient(120deg,#3a1512,#57201a 55%,#3a1512);
+  font-family:var(--disp);font-size:22px;letter-spacing:.4em;padding:11px 10px 11px 20px;
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+  transition:transform .18s ease,box-shadow .18s ease;overflow:hidden;white-space:nowrap}
+.btn-banner::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(240,220,170,.22),transparent);
+  transform:skewX(-18deg);transition:left .45s ease}
+.btn-banner:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 26px rgba(179,55,43,.35)}
+.btn-banner:hover::after{left:120%}
+.btn-banner.ghost{background:linear-gradient(120deg,#181c24,#232a36);font-size:18px}
+.btn-banner.cont{background:linear-gradient(120deg,#3d2c10,#5c451c 55%,#3d2c10);border-color:#c9a23f;font-size:19px}
+.t-hint{margin-top:12px;font-size:12px;color:#6f6a5c;letter-spacing:.3em}
+
+/* ===== 弹窗 ===== */
+#modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(6,7,10,.78)}
+#modal.on{display:flex;animation:fadescr .25s}
+.m-card{width:min(620px,92vw);max-height:84vh;overflow:auto;background:linear-gradient(165deg,#efe3c8,#dcc9a3);
+  color:#2b2216;padding:30px 34px;border-radius:4px;box-shadow:0 24px 70px rgba(0,0,0,.65),inset 0 0 0 1px #b39b64;position:relative}
+.m-card h2{font-family:var(--disp);font-size:32px;color:#7e2418;margin-bottom:12px;letter-spacing:.2em}
+.m-card p,.m-card li{font-size:15px;line-height:1.9}
+.m-card ul{padding-left:20px}
+.m-close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:22px;color:#7e2418}
+.m-row{display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 10px;border-left:4px solid #b39b64;background:rgba(126,36,24,.06)}
+.m-row b{font-family:var(--disp);font-size:18px;min-width:110px;color:#7e2418}
+.m-row.locked{opacity:.5;filter:grayscale(.6)}
+.m-row .tag{font-size:11px;border:1px solid #7e2418;color:#7e2418;padding:1px 6px;margin-left:auto;white-space:nowrap}
+.save-row{justify-content:space-between;align-items:center}
+.s-info{flex:1;min-width:0}
+.s-info b{display:block;font-size:16px;letter-spacing:.15em;min-width:0}
+.s-meta{font-size:12px;color:#6e5b3a;line-height:1.7;margin-top:2px}
+.s-meta.dim{opacity:.5}
+.s-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.s-btns button{background:#7e2418;color:#f6ecd6;border:none;padding:6px 13px;font-size:13px;letter-spacing:.15em}
+.s-btns button.del{background:#4a3b24}
+.s-btns button:hover{filter:brightness(1.25)}
+.fmenu{display:flex;flex-direction:column;gap:10px}
+.fmenu button{background:#7e2418;color:#f6ecd6;border:none;padding:12px;font-size:15px;letter-spacing:.2em}
+.fmenu button:hover{filter:brightness(1.15)}
+
+/* ===== 对话 ===== */
+#scr-dlg{justify-content:flex-end;background:linear-gradient(rgba(10,12,16,.0),rgba(10,12,16,.55) 70%)}
+#dlgLoc{position:absolute;top:22px;left:26px;font-family:'ZCOOL XiaoWei',var(--disp);
+  color:var(--gold);letter-spacing:.4em;font-size:15px;border-left:3px solid var(--verm);padding-left:12px}
+.corner-btn{position:absolute;top:16px;right:60px;z-index:6;background:rgba(20,16,12,.78);
+  border:1px solid #57482e;color:var(--gold);font-family:'ZCOOL XiaoWei',var(--disp);
+  letter-spacing:.3em;font-size:14px;padding:7px 16px;transition:.2s}
+.corner-btn:hover{border-color:var(--gold);background:#2a2018}
+.dlg-wrap{display:flex;gap:16px;align-items:flex-end;padding:0 4vw 4vh}
+#portrait{flex:0 0 96px;height:96px;border:2px solid var(--gold2);border-radius:6px;
+  background:radial-gradient(circle at 32% 28%,#2a3040,#171a22);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;box-shadow:0 8px 22px rgba(0,0,0,.5);transition:opacity .3s}
+#portrait .p-glyph{font-family:var(--disp);font-size:46px;line-height:1;animation:pIdle 3.4s ease-in-out infinite}
+@keyframes pIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#portrait .p-name{font-size:11px;color:var(--dim);letter-spacing:.3em}
+#portrait.narr{opacity:.35}
+.dlg-box{flex:1;min-height:132px;position:relative;
+  background:linear-gradient(170deg,rgba(30,27,22,.94),rgba(20,18,15,.96));
+  border:1px solid #4d4230;border-top:3px solid var(--verm);border-radius:3px;
+  padding:18px 26px 26px;box-shadow:0 16px 44px rgba(0,0,0,.55)}
+.dlg-name{position:absolute;top:-16px;left:18px;background:linear-gradient(140deg,#c2453a,#7e2418);
+  color:#f6ecd6;font-family:'ZCOOL XiaoWei',var(--disp);letter-spacing:.3em;font-size:15px;
+  padding:4px 18px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.dlg-text{font-size:19px;line-height:1.95;padding-top:8px;min-height:66px}
+.dlg-text.narr{color:#bdb39a;font-style:italic}
+.dlg-next{position:absolute;right:16px;bottom:8px;color:var(--gold);animation:nod 1s ease-in-out infinite;visibility:hidden}
+@keyframes nod{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+#choiceBox{position:absolute;inset:0;background:rgba(8,9,12,.72);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;z-index:10;animation:fadescr .3s}
+#choiceBox .cq{font-family:var(--disp);font-size:30px;color:var(--paper);letter-spacing:.2em;margin-bottom:12px;
+  text-shadow:0 3px 14px rgba(0,0,0,.8)}
+#choiceBox button{min-width:min(520px,86vw);text-align:left;background:linear-gradient(120deg,#1d222c,#2a2320);
+  border:1px solid #57482e;border-left:5px solid var(--verm);color:var(--txt);font-size:17px;
+  padding:14px 22px;letter-spacing:.06em;transition:.2s;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+#choiceBox button:hover{transform:translateX(8px);border-left-color:var(--gold);background:linear-gradient(120deg,#2c2018,#3d2a1c)}
+
+/* ===== 战斗 ===== */
+#scr-battle{background:rgba(9,10,14,.6)}
+.b-top{display:flex;align-items:center;gap:20px;padding:10px 18px;border-bottom:1px solid #3c332a;
+  background:linear-gradient(180deg,rgba(24,20,16,.92),rgba(16,14,12,.88))}
+.b-chap{font-family:var(--disp);font-size:26px;color:var(--paper);letter-spacing:.12em;white-space:nowrap}
+.b-obj{flex:1;font-size:13px;color:var(--gold);letter-spacing:.1em}
+.b-turn{font-family:'ZCOOL XiaoWei',var(--disp);color:var(--paper);letter-spacing:.2em;font-size:16px;white-space:nowrap}
+.b-turn b{font-family:var(--disp);font-size:24px;color:#e0762f;margin:0 3px}
+#bMenu{background:#241a10;border:1px solid #57482e;color:var(--gold);
+  font-family:'ZCOOL XiaoWei',var(--disp);letter-spacing:.3em;font-size:13px;padding:5px 14px;white-space:nowrap}
+#bMenu:hover{border-color:var(--gold)}
+.b-main{flex:1;display:flex;min-height:0}
+.b-mapwrap{flex:1;display:grid;place-items:center;overflow:auto;padding:14px;position:relative}
+#mapScale{position:relative;transform-origin:center center}
+#bmap{display:grid;position:relative;border:2px solid #463a28;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 6px rgba(20,16,10,.6)}
+.tile{width:46px;height:46px;position:relative;display:flex;align-items:center;justify-content:center;
+  font-size:17px;color:rgba(255,255,255,.14);user-select:none;cursor:pointer;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}
+.tile.alt{filter:brightness(1.09)}
+.tile:hover{box-shadow:inset 0 0 0 2px rgba(233,220,195,.55)}
+.t-\.{background:#2b2a1f}.t-f{background:#22301f}.t-\#{background:#37332b;color:rgba(255,255,255,.2)}
+.t-w{background:#182c38;overflow:hidden}
+.t-w::after{content:'〜';position:absolute;color:rgba(140,190,215,.3);animation:wave 3s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.t-W{background:#20404c}.t-r{background:#463622;background-image:repeating-linear-gradient(0deg,transparent 0 10px,rgba(0,0,0,.25) 10px 12px)}
+.t-B{background:#3a2f22}.t-V{background:#3c3320}.t-g{background:#4a3a20}
+.t-B::after,.t-V::after{content:'';position:absolute;bottom:5px;right:5px;width:5px;height:5px;border-radius:50%;
+  background:#e8a24a;box-shadow:0 0 9px 3px rgba(232,162,74,.7);animation:flick 1.8s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.7}40%{opacity:1}70%{opacity:.5}}
+.t-dock::before{content:'舟';position:absolute;color:rgba(201,162,63,.55);font-size:20px;font-family:var(--disp)}
+.night .tile{filter:brightness(.6) saturate(.8)}
+.night .t-B,.night .t-g{filter:brightness(.85)}
+.nightveil{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 40px rgba(6,8,20,.85);
+  background:radial-gradient(circle at 50% 22%,rgba(255,150,60,.12),transparent 40%)}
+.tile.hl-mv{box-shadow:inset 0 0 0 2px #7fb0d8,inset 0 0 18px rgba(100,170,220,.4);cursor:pointer}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:30}
+.pop{position:absolute;font-family:var(--disp);font-size:22px;color:#ffd98a;text-shadow:0 2px 4px #000;
+  transform:translate(-50%,0);animation:pop 1s ease-out forwards}
+.pop.crit{font-size:30px;color:#ff7b4a}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}18%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}
+.shake{animation:shk .3s}
+@keyframes shk{0%,100%{transform:translate(0)}25%{transform:translate(-5px,3px)}50%{transform:translate(4px,-3px)}75%{transform:translate(-3px,2px)}}
+.unit{position:absolute;width:40px;height:40px;margin:3px;z-index:10;transition:left .22s ease,top .22s ease,opacity .6s,transform .6s;
+  display:flex;align-items:center;justify-content:center}
+.unit .ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#3d4353,#181b22);
+  border:2px solid;box-shadow:0 4px 10px rgba(0,0,0,.55)}
+.unit .glyph{position:relative;font-family:var(--disp);font-size:23px;line-height:1;z-index:2}
+.unit.P .ring{border-color:#d8a53f}.unit.P .glyph{color:#f2cd7a}
+.unit.A .ring{border-color:#6fae8f}.unit.A .glyph{color:#a9dcc3}
+.unit.E .ring{border-color:#c0452e}.unit.E .glyph{color:#f0a08d}
+.unit.boss .ring{box-shadow:0 0 0 2px #1a1210,0 0 0 4px rgba(192,69,46,.75),0 4px 12px rgba(0,0,0,.6)}
+.unit .hp{position:absolute;bottom:-7px;left:4px;right:4px;height:4px;background:#111;border-radius:2px;overflow:hidden;z-index:2}
+.unit .hp i{display:block;height:100%;background:#7ec46a;transition:width .3s}
+.unit .hp i.mid{background:#d8b23f}.unit .hp i.low{background:#d0503a}
+.unit .u-tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-size:10px;letter-spacing:.1em;color:#f3c9b8;background:rgba(30,12,8,.85);padding:1px 6px;border:1px solid #7a3324;border-radius:2px}
+.unit.sel .ring{animation:selp 1s ease-in-out infinite}
+@keyframes selp{0%,100%{box-shadow:0 0 0 3px rgba(240,220,170,.85),0 4px 10px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 6px rgba(240,220,170,.25),0 4px 10px rgba(0,0,0,.55)}}
+.unit.target .ring{animation:targ .8s ease-in-out infinite}
+@keyframes targ{0%,100%{box-shadow:0 0 0 3px rgba(255,90,60,.9),0 0 16px rgba(255,60,30,.6)}50%{box-shadow:0 0 0 6px rgba(255,90,60,.3),0 0 26px rgba(255,60,30,.8)}}
+.unit.acted{opacity:.45;filter:grayscale(.7)}
+.unit.lunge{transform:scale(1.18)}
+.unit.hurt .ring{background:radial-gradient(circle at 34% 30%,#7a2a20,#3a120c)}
+.unit.dead{opacity:0;transform:scale(.3) rotate(20deg)}
+#tip{position:absolute;z-index:40;background:#1c1410;border:1px solid var(--gold2);color:#ffd98a;
+  font-size:12px;padding:3px 8px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-130%)}
+.b-side{flex:0 0 264px;border-left:1px solid #3c332a;background:linear-gradient(180deg,#17140f,#121009);
+  padding:14px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.panel{background:rgba(28,24,18,.85);border:1px solid #40362a;border-top:2px solid var(--gold2);padding:12px 14px;font-size:13px}
+.panel h4{font-family:'ZCOOL XiaoWei',var(--disp);letter-spacing:.3em;font-size:14px;color:var(--gold);margin-bottom:8px}
+.stat-row{display:flex;justify-content:space-between;margin:4px 0;color:#cfc7b2}
+.stat-row b{color:var(--paper)}
+.panel .up-name{font-family:var(--disp);font-size:24px;color:var(--paper)}
+.panel .up-cls{font-size:11px;color:var(--dim);letter-spacing:.3em;margin-bottom:6px}
+.bigbar{height:9px;background:#111;border-radius:3px;overflow:hidden;margin:4px 0 8px}
+.bigbar i{display:block;height:100%;background:linear-gradient(90deg,#7ec46a,#a9d68a);transition:width .3s}
+#blog{flex:1;min-height:110px;overflow:auto;font-size:12px;line-height:1.8;color:#a89f88}
+#blog .good{color:#a9d68a}#blog .bad{color:#e08a72}#blog .key{color:#e8b45a}
+.b-actions{display:flex;gap:8px;flex-wrap:wrap}
+.b-actions button{flex:1;min-width:70px;background:#2a2018;border:1px solid #57482e;color:var(--paper);
+  font-family:'ZCOOL XiaoWei',var(--disp);letter-spacing:.2em;font-size:15px;padding:9px 4px;transition:.15s}
+.b-actions button:hover{background:#3d2a1c;border-color:var(--gold)}
+.b-actions button:disabled{opacity:.4;cursor:default}
+#btnEnd{border-color:#7a3324;background:#38170f}
+#btnEnd:hover{background:#542015}
+#phaseBanner{position:fixed;top:38%;left:-100%;z-index:50;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(143,42,32,.92) 12%,rgba(143,42,32,.92) 88%,transparent);
+  color:#f6e8cf;font-family:var(--disp);font-size:44px;letter-spacing:.5em;padding:10px 0;text-align:center;width:100%}
+#phaseBanner.go{animation:banner 1.3s ease forwards}
+@keyframes banner{0%{left:-100%}22%{left:0}78%{left:0}100%{left:100%}}
+#battleSplash{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;
+  background:radial-gradient(circle at center,rgba(20,14,10,.9),rgba(8,8,10,.96))}
+#battleSplash.on{display:flex;animation:fadescr .4s}
+#battleSplash .s1{font-family:var(--disp);font-size:clamp(48px,9vw,92px);color:var(--paper);letter-spacing:.3em;
+  text-shadow:0 0 40px rgba(201,162,63,.4);animation:sIn .7s cubic-bezier(.2,1.6,.4,1)}
+#battleSplash .s2{color:var(--gold);letter-spacing:.35em;font-size:15px}
+#battleSplash .s3{color:#d98a4a;font-size:13px;letter-spacing:.2em}
+@keyframes sIn{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+#battleSplash.res .s1{color:#ffd98a}
+#battleSplash.res.lose .s1{color:#e05a3a}
+.bigtoast{position:fixed;top:20%;left:50%;transform:translateX(-50%);z-index:56;pointer-events:none;
+  font-family:var(--disp);font-size:34px;color:#ffd98a;text-shadow:0 3px 10px #000;letter-spacing:.2em;
+  animation:bt 2.4s ease forwards}
+@keyframes bt{0%{opacity:0;transform:translate(-50%,14px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-24px)}}
+
+/* ===== 结局 ===== */
+#scr-end,#scr-over{align-items:center;justify-content:center;background:rgba(8,8,10,.7);overflow:auto;padding:20px}
+.end-card{width:min(640px,94vw);background:linear-gradient(168deg,#efe3c8 0%,#e2d0aa 60%,#d5bf95 100%);
+  color:#2b2216;padding:44px 52px 38px;position:relative;border-radius:3px;
+  box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 0 1px #b39b64,inset 0 0 60px rgba(160,120,60,.18)}
+.end-tag{display:inline-block;border:1px solid #7e2418;color:#7e2418;font-size:12px;letter-spacing:.4em;padding:3px 12px;margin-bottom:10px}
+.end-title{font-family:var(--disp);font-size:clamp(44px,8vw,64px);color:#33241a;line-height:1.1;margin-bottom:6px}
+.end-seal{position:absolute;top:38px;right:40px;width:64px;height:64px;background:linear-gradient(150deg,#c2453a,#8f2a20);
+  color:#f5ead2;font-family:var(--disp);font-size:24px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;
+  padding:6px;border-radius:5px;transform:rotate(5deg);box-shadow:0 6px 14px rgba(80,20,10,.4)}
+.end-body{margin-top:14px;border-top:1px solid #b39b64;padding-top:16px}
+.end-body p{font-size:15px;line-height:2.05;text-align:justify}
+.end-stats{margin-top:18px;font-size:13px;color:#6e5b3a;letter-spacing:.08em;border-top:1px dashed #b39b64;padding-top:12px}
+.end-actions{display:flex;gap:12px;margin-top:22px}
+.end-actions button{flex:1;background:#7e2418;border:none;color:#f6ecd6;font-family:var(--disp);
+  font-size:20px;letter-spacing:.3em;padding:12px;transition:.2s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.end-actions button.alt{background:#4a3b24}
+.end-actions button:hover{transform:translateY(-2px);filter:brightness(1.2)}
+#scr-over .end-card{background:linear-gradient(168deg,#2a1413,#1c0e0d);color:#dcc9b8;border:1px solid #6e2c1e}
+#scr-over .end-title{color:#e8b45a}
+#scr-over .end-body p{color:#c9b098}
+#scr-over .end-seal{background:#3a1512;border:1px solid #6e2c1e;color:#a06a4a}
+#scr-over .end-stats{color:#8f7a5a;border-color:#5a3a2a}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-70px);z-index:70;
+  background:#241a10;border:1px solid var(--gold2);color:#ffd98a;padding:9px 26px;letter-spacing:.2em;
+  font-size:14px;transition:transform .35s cubic-bezier(.2,1.4,.4,1);pointer-events:none;white-space:nowrap}
+#toast.on{transform:translateX(-50%) translateY(0)}
+#muteBtn{position:fixed;top:12px;right:12px;z-index:80;background:rgba(20,16,12,.7);border:1px solid #4d4230;
+  color:var(--gold);width:38px;height:38px;border-radius:50%;font-size:16px}
+@media (max-width:860px){
+  .b-main{flex-direction:column}
+  .b-side{flex:none;flex-direction:row;flex-wrap:wrap;border-left:none;border-top:1px solid #3c332a}
+  .b-side .panel{flex:1;min-width:160px}
+  .dlg-wrap{flex-direction:column;align-items:stretch}
+  #portrait{flex-direction:row;height:56px;width:100%}
+  .t-frame{padding:36px 20px}
+}
+</style>
+</head>
+<body>
+<div id="bg">
+  <div class="glow"></div><div class="mist a"></div><div class="mist b"></div>
+  <div class="mtn m1"></div><div class="mtn m2"></div><div id="embers"></div>
+</div>
+
+<div id="app">
+  <section id="scr-title" class="scr on">
+    <div class="t-frame">
+      <div class="t-row">
+        <div class="t-side">三国战棋 · 多结局演义</div>
+        <h1 class="t-title">虎痴传</h1>
+        <div class="t-seal">许褚</div>
+      </div>
+      <div class="t-sub">魏之虎痴 · 一生护主 —— 仿孔明传之战棋</div>
+      <div class="t-if">◆ 含隐藏 IF 线：宛城之夜，或有歧路 ◆</div>
+      <div class="t-menu">
+        <button class="btn-banner cont hidden" id="btnContinue">续 战</button>
+        <button class="btn-banner" id="btnStart">出 征</button>
+        <button class="btn-banner ghost" id="btnSaves">存 档</button>
+        <button class="btn-banner ghost" id="btnHelp">战法指南</button>
+        <button class="btn-banner ghost" id="btnEnds">结局收集 · <span id="endCount">0/5</span></button>
+      </div>
+      <div class="t-hint">单文件运行 · 每章节自动存档 · 你的选择将决定结局</div>
+    </div>
+  </section>
+
+  <section id="scr-dlg" class="scr">
+    <div id="dlgLoc"></div>
+    <button class="corner-btn" id="dlgMenu">军议</button>
+    <div class="dlg-wrap">
+      <div id="portrait"><div class="p-glyph" id="pGlyph">褚</div><div class="p-name" id="pName">许褚</div></div>
+      <div class="dlg-box">
+        <div class="dlg-name" id="dlgName">许褚</div>
+        <div class="dlg-text" id="dlgText"></div>
+        <div class="dlg-next" id="dlgNext">▼</div>
+      </div>
+    </div>
+    <div id="choiceBox" class="hidden"></div>
+  </section>
+
+  <section id="scr-battle" class="scr">
+    <div class="b-top">
+      <div class="b-chap" id="bName"></div>
+      <div class="b-obj" id="bObj"></div>
+      <div class="b-turn">第<b id="bTurn">一</b>回合 · <span id="bPhase">我军行动</span></div>
+      <button id="bMenu">军议</button>
+    </div>
+    <div class="b-main">
+      <div class="b-mapwrap" id="mapwrap">
+        <div id="mapScale">
+          <div id="bmap"></div>
+          <div id="fx"></div>
+          <div id="tip" class="hidden"></div>
+        </div>
+      </div>
+      <aside class="b-side">
+        <div class="panel" id="unitPanel"><h4>武将</h4><div style="color:#7d7663">点击我军棋子查看</div></div>
+        <div class="panel" id="terraPanel"><h4>地形</h4><div id="terraInfo">——</div></div>
+        <div class="panel" style="flex:1;display:flex;flex-direction:column"><h4>军报</h4><div id="blog"></div></div>
+        <div class="b-actions">
+          <button id="btnUndo" class="hidden">撤回</button>
+          <button id="btnWait" class="hidden">待机</button>
+          <button id="btnEnd">结束回合</button>
+        </div>
+      </aside>
+    </div>
+    <div id="phaseBanner"></div>
+    <div id="battleSplash"><div class="s1"></div><div class="s2"></div><div class="s3"></div></div>
+  </section>
+
+  <section id="scr-end" class="scr"><div class="end-card" id="endCard"></div></section>
+  <section id="scr-over" class="scr"><div class="end-card" id="overCard"></div></section>
+</div>
+
+<div id="modal"><div class="m-card" id="modalBody"></div></div>
+<div id="toast"></div>
+<button id="muteBtn" title="音效">♪</button>
+
+<script>
+'use strict';
+/* ============ 工具 ============ */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const CN='一二三四五六七八九十';
+const cn=n=>n<=10?CN[n-1]:'十'+CN[n-11];
+const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
+const Key=(x,y)=>x+','+y;
+const deep=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ============ 音效 ============ */
+let AC=null,muted=false;
+function tone(f,d,type,g,slide){ if(muted)return;
+  try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),v=AC.createGain();o.type=type||'square';o.frequency.value=f;
+    if(slide)o.frequency.linearRampToValueAtTime(f+slide,AC.currentTime+d);
+    v.gain.setValueAtTime(g||.05,AC.currentTime);v.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);
+    o.connect(v);v.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){} }
+const SFX={
+  sel:()=>tone(560,.07,'square',.04), ui:()=>tone(720,.05,'square',.03),
+  mov:()=>tone(300,.09,'triangle',.05,140),
+  atk:()=>{tone(150,.12,'sawtooth',.07,-60);},
+  crit:()=>{tone(85,.2,'sawtooth',.09,-40);setTimeout(()=>tone(1250,.09,'square',.03),40);},
+  die:()=>tone(140,.42,'triangle',.07,-100),
+  save:()=>{[660,880].forEach((f,i)=>setTimeout(()=>tone(f,.1,'triangle',.05),i*90));},
+  win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle',.06),i*130)),
+  lose:()=>[392,330,262,196].forEach((f,i)=>setTimeout(()=>tone(f,.24,'triangle',.06),i*170)),
+};
+$('#muteBtn').onclick=()=>{muted=!muted;$('#muteBtn').textContent=muted?'✕':'♪';};
+
+/* ============ 全局状态 ============ */
+const G={
+  f:{zhong:0,nian:0,kills:0,merit:0,dianwei:null,final:null,cur:'b0'},
+  pers:{xu:{hp:62,atk:17,def:8},dw:{hp:58,atk:16,def:7}},
+  check:null,inGame:false,
+};
+function loadEnds(){try{return JSON.parse(localStorage.getItem('hc_ends')||'[]')}catch(e){return[]}}
+function saveEnd(id){const a=loadEnds();if(!a.includes(id)){a.push(id);try{localStorage.setItem('hc_ends',JSON.stringify(a))}catch(e){}} refreshCount();}
+function refreshCount(){$('#endCount').textContent=loadEnds().length+'/5';}
+
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');}
+let toastT=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1900);}
+function bigToast(msg){const d=document.createElement('div');d.className='bigtoast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2400);}
+
+(function(){const box=$('#embers');for(let i=0;i<16;i++){const e=document.createElement('div');e.className='ember';
+  e.style.left=rnd(2,98)+'%';e.style.animationDuration=rnd(9,20)+'s';e.style.animationDelay=(-rnd(0,18))+'s';
+  e.style.transform='scale('+rnd(.6,1.5)+')';box.appendChild(e);}})();
+
+/* ============ 存档系统 ============ */
+const SLOT_KEYS=['hc_auto','hc_slot1','hc_slot2','hc_slot3'];
+const SLOT_NAMES=['自动存档','存档 · 壹','存档 · 贰','存档 · 叁'];
+function readSave(i){try{const s=localStorage.getItem(SLOT_KEYS[i]);return s?JSON.parse(s):null}catch(e){return null}}
+function delSave(i){try{localStorage.removeItem(SLOT_KEYS[i])}catch(e){}}
+function fmtT(t){const d=new Date(t);
+  return (d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function writeSave(i){
+  if(!G.check)return false;
+  const data={step:G.check.step,f:deep(G.check.f),pers:deep(G.check.pers),label:stepLabel(G.check.step),t:Date.now()};
+  try{localStorage.setItem(SLOT_KEYS[i],JSON.stringify(data));return true}catch(e){return false}}
+function autoSave(){ if(G.check)writeSave(0); }
+function saveSummary(d){return '忠义'+d.f.zhong+' · 仁心'+d.f.nian+' · 斩敌'+d.f.kills+' · 典韦'+(d.f.dianwei===false?'殁':'在');}
+function openSavesUI(){
+  const canSave=G.inGame&&G.check&&!(STORY[G.check.step]&&STORY[G.check.step].k==='end');
+  let html='<button class="m-close" id="mcS">✕</button><h2>存档</h2>';
+  for(let i=0;i<4;i++){
+    const d=readSave(i);
+    html+='<div class="m-row save-row"><div class="s-info"><b>'+SLOT_NAMES[i]+'</b>';
+    html+= d? '<div class="s-meta">'+esc(d.label)+' · '+fmtT(d.t)+'<br>'+saveSummary(d)+'</div>'
+            : '<div class="s-meta dim">—— 空 ——</div>';
+    html+='</div><div class="s-btns">';
+    if(canSave&&i>0) html+='<button data-act="save" data-i="'+i+'">存入</button>';
+    if(d) html+='<button data-act="load" data-i="'+i+'">读取</button><button class="del" data-act="del" data-i="'+i+'">删除</button>';
+    html+='</div></div>';
+  }
+  html+='<p style="font-size:12px;color:#7a6a48;margin-top:10px">存档点位于当前章节开始处；每进入新章节自动存档（可读取、不可覆盖）。</p>';
+  openModal(html);
+  $('#mcS').onclick=closeModal;
+  $$('#modalBody button[data-act]').forEach(b=>{b.onclick=()=>{
+    const i=+b.dataset.i,act=b.dataset.act;
+    if(act==='save'){ if(writeSave(i)){SFX.save();toast('已存入'+SLOT_NAMES[i]);openSavesUI();} else toast('存档失败'); }
+    else if(act==='load'){ SFX.ui();loadSave(readSave(i)); }
+    else if(act==='del'){ SFX.ui();delSave(i);openSavesUI(); }
+  };});
+}
+function abortDialogue(){
+  choiceOpen=false;$('#choiceBox').classList.add('hidden');
+  dq=[];dqi=0;clearInterval(tT);typing=false;dlgCb=null;
+}
+function loadSave(d){
+  if(!d){toast('此存档为空');return;}
+  if(BT)BT.over=true;
+  abortDialogue();closeModal();
+  stepI=d.step;G.f=deep(d.f);G.pers=deep(d.pers);G.inGame=true;G.check=null;
+  nextStep();
+}
+
+/* ============ 对话引擎 ============ */
+const SPK={
+  '许褚':{g:'褚',c:'#e0762f'},'典韦':{g:'韦',c:'#5fa58a'},'曹操':{g:'操',c:'#c0452e'},
+  '族老':{g:'老',c:'#a89b6f'},'马超':{g:'超',c:'#8ea0c8'},'旁白':null,
+};
+let dq=[],dqi=0,typing=false,fullTxt='',dpos=0,tT=null,dlgCb=null,choiceOpen=false;
+function playScript(lines,cb,loc){dq=lines.slice();dqi=0;dlgCb=cb;show('scr-dlg');
+  $('#dlgLoc').textContent=loc||'';nextLine();}
+function nextLine(){
+  if(dqi>=dq.length){const cb=dlgCb;dlgCb=null;if(cb)cb();return;}
+  const it=dq[dqi++];
+  if(it.ch){showChoice(it.ch);return;}
+  const sp=it.s||'旁白';const info=SPK[sp];
+  const p=$('#portrait');
+  if(!info){p.classList.add('narr');$('#pGlyph').textContent='史';$('#pGlyph').style.color='#9a937f';$('#pName').textContent='旁白';}
+  else{p.classList.remove('narr');$('#pGlyph').textContent=info.g;$('#pGlyph').style.color=info.c;$('#pName').textContent=sp;}
+  $('#dlgName').textContent=sp;
+  const tx=$('#dlgText');tx.classList.toggle('narr',!info);
+  typeText(it.t);
+}
+function typeText(txt){fullTxt=txt;dpos=0;typing=true;$('#dlgText').textContent='';$('#dlgNext').style.visibility='hidden';
+  clearInterval(tT);tT=setInterval(()=>{dpos++;$('#dlgText').textContent=fullTxt.slice(0,dpos);
+    if(dpos>=fullTxt.length){typing=false;clearInterval(tT);$('#dlgNext').style.visibility='visible';}},16);}
+function advance(){ if(choiceOpen)return;
+  if(typing){typing=false;clearInterval(tT);$('#dlgText').textContent=fullTxt;$('#dlgNext').style.visibility='visible';return;}
+  SFX.ui();nextLine();}
+$('#scr-dlg').addEventListener('click',e=>{
+  if(e.target.closest('#dlgMenu'))return;
+  advance();});
+document.addEventListener('keydown',e=>{
+  if($('#scr-dlg').classList.contains('on')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();advance();}
+  if(e.key==='Escape')closeModal();});
+function showChoice(ch){choiceOpen=true;const box=$('#choiceBox');box.classList.remove('hidden');
+  box.innerHTML='<div class="cq">'+ch.q+'</div>';
+  ch.opts.forEach(o=>{const b=document.createElement('button');b.textContent=o.t;
+    b.onclick=()=>{SFX.sel();if(o.fx)o.fx();if(o.lab)toast(o.lab);
+      box.classList.add('hidden');choiceOpen=false;
+      if(o.resp)dq.splice(dqi,0,...o.resp);nextLine();};
+    box.appendChild(b);});}
+
+/* ============ 剧情脚本 ============ */
+const L=(s,t)=>({s,t});
+const STORY=[
+{k:'d',loc:'谯国 · 葛陂',lines:[
+ L('旁白','光和末年，天子失柄，黄巾乱起，州郡瓦解。'),
+ L('旁白','谯国许县，葛陂。宗族百余家，共推一人为首，掘堑筑垒，于乱世中守一方坞壁。'),
+ L('族老','褚儿，斥候来报：黄巾余党千余，正向陂中来。如之奈何？'),
+ L('许褚','深堑，固垒。丁壮皆授兵。——待我执槊时，汝等只需守住门。'),
+ L('族老','你一人，如何使得……'),
+ L('许褚','一人不够，便再加一个。'),
+ L('旁白','话音未落，一条大汉踏风而来。满身风尘，手提双戟，行步如铁鼓敲地。'),
+ L('典韦','陈留典韦。道遇贼，顺手杀了。——借你一坞避风，再借一战试戟，可乎？'),
+ L('许褚','好戟。使好戟的人，当饮好酒。酒已温着，贼也快到了。'),
+ L('旁白','当夜，坞壁上松明如林。后世的史官将在此处落笔——魏之二虎，于此初逢。'),
+]},
+{k:'b',id:'b0'},
+{k:'d',loc:'葛陂 · 翌晨',lines:[
+ L('旁白','天明，贼溃。百余降卒被缚跪于坞中庭前，叩首不起。'),
+ L('族老','褚儿，如何处置？'),
+ {ch:{q:'如何处置降卒？',opts:[
+   {t:'尽斩之。乱世祸根，当锄。',lab:'果决 +2',fx:()=>{G.f.merit+=2},
+    resp:[L('许褚','锄了。'),L('旁白','他挥刀时没有说话。族老在身后，长长一叹。')]},
+   {t:'收编之。有力者赎罪，能战者得食。',lab:'忠义 +2',fx:()=>{G.f.zhong+=2},
+    resp:[L('典韦','这安排，比我问戟温和。'),L('许褚','戟只杀人。人，得让人活。')]},
+   {t:'放归乡里。持锄之手，何必使枪。',lab:'仁心 +1',fx:()=>{G.f.nian+=1},
+    resp:[L('旁白','降卒泣而拜去。'),L('典韦','他们若再来呢？'),L('许褚','再来，再放。放着放着，就少了。')]},
+ ]}},
+ L('旁白','未几，曹操征许县，闻葛陂之勇，遣使入陂，召二虎。'),
+ L('曹操','此吾之樊哙也！——虎痴，自今日起，汝在孤身侧。'),
+ L('许褚','诺。'),
+]},
+{k:'d',loc:'宛城 · 军帐',lines:[
+ L('旁白','建安二年，曹操南征张绣。张绣举宛城降，既而复叛，杀曹操长子曹昂、侄曹安民。'),
+ L('曹操','降而复叛，匹夫无义！张绣，孤要教他知晓：曹家的刀，不出第二鞘。'),
+ L('许褚','丞相，先锋用谁？'),
+ L('曹操','用汝。虎痴为锋，张绣梦中也要落胆。'),
+ L('典韦','哈。吾这双戟，也久不饮血了。'),
+ L('旁白','朗山道狭林深。张绣部将张先，伏兵于隘口，扼住去路。'),
+]},
+{k:'b',id:'b1'},
+{k:'d',loc:'朗山 · 战后',lines:[
+ L('旁白','张先授首，伏兵尽溃，张绣弃城而走。'),
+ L('曹操','战虽胜，张绣未灭，宛城之患未除……'),
+ L('旁白','未及旬月，张绣再降。曹操入宛城，置酒高会，连宴三日。'),
+ L('典韦','仲康。这几日我心口跳得睡不踏实。降人的眼睛，都藏着刀。'),
+ L('许褚','我也一样。——今夜甲不解，戟放枕边。'),
+ L('旁白','建安二年的夜。风带火气，月带血色。'),
+]},
+{k:'b',id:'b2'},
+{k:'d',loc:'宛城 · 辕门',dyn:()=>G.f.dianwei?[
+ L('旁白','胡车儿授首，叛军无主而溃。火光中，两条大汉并立于辕门之下。'),
+ L('典韦','呼……好险。差点以为，戟丢了，命也要丢。'),
+ L('许褚','戟丢了能再磨。命丢了，没处磨去。——回去喝酒，还温着。'),
+ L('典韦','哈哈哈！好！'),
+ L('曹操','今夜孤得二虎。宛城这把火，烧亮了孤的眼。'),
+]:[
+ L('旁白','胡车儿授首。可是辕门前，那条大汉仍立着——身被数十创，双戟折于地，死犹守门。'),
+ L('许褚','……兄。酒还温着。我们回去喝。'),
+ L('曹操','吾失长子、安民，未曾哭；今失典韦，泣不可止！'),
+ L('旁白','当夜，许褚一言不发。只磨戟，从一更，磨到五更。'),
+]},
+{k:'fx',fn:()=>{if(G.f.dianwei===false){G.pers.xu.atk+=2;toast('怒火淬锋：许褚攻击 +2');}}},
+{k:'d',loc:'官渡 · 曹营',lines:[
+ L('旁白','建安五年，官渡。袁绍合众十万南下，曹军兵不满万，粮且尽。'),
+ L('旁白','袁军别部刘辟，间道抄绝粮道。粮道一断，十万之军，一夕可溃。'),
+ L('曹操','虎痴，孤的大粮在汝肩上。粮在军在，粮亡军亡。'),
+ L('许褚','粮在，褚在。'),
+ L('旁白','战前夜，曹操不能寐，出帐望星。许褚执甲随于其后。'),
+ L('曹操','虎痴。若——孤是说若——明日孤败了，汝当如何？'),
+ {ch:{q:'若丞相败了，当如何？',opts:[
+   {t:'死战护持，寸步不离。丞相在，我在。',lab:'忠义 +2',fx:()=>{G.f.zhong+=2},
+    resp:[L('曹操','痴也。然，孤喜欢。')]},
+   {t:'丞相败，褚不独活。',lab:'忠义 +3',fx:()=>{G.f.zhong+=3},
+    resp:[L('曹操','痴儿！汝之生死由孤，不由汝自己。记住了。')]},
+   {t:'……褚嘴笨。只盼丞相不败，天下早定。',lab:'仁心 +1',fx:()=>{G.f.nian+=1},
+    resp:[L('曹操','……'),L('曹操','汝言虽拙，心是通的。')]},
+ ]}},
+]},
+{k:'b',id:'b3'},
+{k:'d',loc:'官渡 · 捷后',dyn:()=>[
+ L('旁白','刘辟破，粮道复通。未几，曹操亲焚乌巢，袁军大溃。官渡之胜，自此震天下。'),
+ L('曹操','此战论功，人多；孤只知道，帐前一痴，功在诸将之上。'),
+ G.f.dianwei? L('典韦','丞相，下一仗呢？戟已磨快了。')
+            : L('旁白','宴后，许褚独自在月下舞戟。戟影重重处，有宛城的火光。'),
+ L('旁白','建安十六年，马超、韩遂反于关中，西凉铁骑十万逼潼关。曹操亲征。'),
+ L('曹操','马超之勇，不减英布、彭越。渭水之渡，最为凶险。'),
+ L('许褚','渡河之时，褚为最后。'),
+ L('旁白','渭水岸边，芦荻萧萧。西凉的旗，把残阳染成一片赤。'),
+]},
+{k:'b',id:'b4'},
+{k:'d',loc:'许都 · 相府',lines:[
+ L('旁白','马超退，渭水定。曹操谓诸将：贼恃铁骑，蹙孤于河中。微虎痴，孤为鱼鳖所食矣。'),
+ G.f.dianwei? L('典韦','丞相且看那船舷——箭如猬毛。') : L('旁白','船舷之上，箭如猬毛。'),
+ L('曹操','看见了。有二虎，孤睡得更沉些。'),
+ L('旁白','凯旋之夜，许都。相府的灯未熄。'),
+ L('曹操','虎痴，进来同饮。今夜无君臣，只有故人。孤问汝——天下定了，汝想要什么？'),
+ {ch:{q:'天下定了，想要什么？',opts:[
+   {t:'愿领虎卫，永守宫门。护丞相，一生。',lab:'忠义 +2',fx:()=>{G.f.zhong+=2;G.f.final='A'},
+    resp:[L('曹操','痴也。然孤便用汝这份痴，买一生安稳。')]},
+   {t:'……想回葛陂。种田，守堑，丰年温酒。',lab:'仁心 +2',fx:()=>{G.f.nian+=2;G.f.final='B'},
+    resp:[L('曹操','汝说的堑，替孤守了一生。——准了。只是，眼下还不行。')]},
+   {t:'愿丞相早定天下，也愿丞相安好。',lab:'忠义 +1 · 仁心 +1',fx:()=>{G.f.zhong+=1;G.f.nian+=1;G.f.final='C'},
+    resp:[L('曹操','此言，孤饮了。')]},
+ ]}},
+ L('旁白','建安二十五年，正月。洛下雪满庭。'),
+ L('曹操','虎痴，近前来。……孤一生看人，唯汝，看不厌。'),
+ L('许褚','丞相……'),
+ L('曹操','莫哭。汝一哭，天下要笑……痴儿。'),
+ L('旁白','魏王曹操，薨于洛阳。柩前百官皆泣，唯一虎放声，泣血。'),
+ L('旁白','——而虎的故事，尚未结束。'),
+]},
+{k:'end'},
+];
+let stepI=0;
+function stepLabel(i){
+  const st=STORY[i];
+  if(!st)return '尾声';
+  if(st.k==='b')return BATTLES[st.id].name;
+  if(st.k==='d')return '剧情 · '+(st.loc||'军中');
+  if(st.k==='end')return '尾声 · 结局';
+  return '剧情 · 军中';
+}
+function nextStep(){
+  const idx=stepI;
+  const st=STORY[stepI++];
+  if(!st)return;
+  G.check={step:idx,f:deep(G.f),pers:deep(G.pers)};
+  autoSave();
+  if(st.k==='d'){const lines=st.dyn?st.dyn():st.lines;playScript(lines,nextStep,st.loc);}
+  else if(st.k==='fx'){st.fn();nextStep();}
+  else if(st.k==='b'){
+    const done=win=>{ if(win){grow();toast('武勇精进：许褚、典韦能力提升');setTimeout(nextStep,500);} else gameOver(); };
+    G.retry={id:st.id,done};
+    startBattle(st.id,done);
+  }
+  else if(st.k==='end'){showEnding(computeEnding());}
+}
+function grow(){const x=G.pers.xu;x.hp+=6;x.atk+=2;x.def+=1;const d=G.pers.dw;d.hp+=5;d.atk+=1;d.def+=1;}
+function startNew(){
+  if(BT)BT.over=true;
+  abortDialogue();
+  G.f={zhong:0,nian:0,kills:0,merit:0,dianwei:null,final:null,cur:'b0'};
+  G.pers={xu:{hp:62,atk:17,def:8},dw:{hp:58,atk:16,def:7}};
+  G.inGame=true;stepI=0;nextStep();
+}
+
+/* ============ 战斗引擎 ============ */
+const CELL=46;
+const TER={
+ '.':{n:'平原',c:1,d:0,p:1},'f':{n:'森林',c:2,d:2,p:1,g:'木'},
+ '#':{n:'山地',p:0,g:'山'},'w':{n:'河水',p:0},'W':{n:'浅濑',c:2,d:0,p:1,g:'濑'},
+ 'r':{n:'土垒',p:0},'B':{n:'营舍',c:1,d:3,p:1,g:'帐'},'V':{n:'村舍',c:1,d:2,p:1,g:'屋'},
+ 'g':{n:'辕门',c:1,d:1,p:1,g:'门'},
+};
+const ES={
+ zband:{hp:24,atk:9,def:2,mov:4,rng:1,g:'贼',cls:'贼兵'},
+ zboss:{hp:42,atk:12,def:4,mov:4,rng:1,g:'魁',cls:'贼酋',boss:1},
+ spear:{hp:30,atk:11,def:4,mov:4,rng:1,g:'枪',cls:'枪兵'},
+ cav:{hp:34,atk:13,def:4,mov:6,rng:1,g:'骑',cls:'骑兵'},
+ bow:{hp:24,atk:10,def:2,mov:4,rng:2,g:'弓',cls:'弓兵'},
+ zhangxian:{hp:50,atk:14,def:5,mov:5,rng:1,g:'先',cls:'敌将',boss:1},
+ wan:{hp:28,atk:11,def:3,mov:4,rng:1,g:'叛',cls:'叛军'},
+ huche:{hp:58,atk:15,def:6,mov:5,rng:1,g:'胡',cls:'敌将',boss:1},
+ raider:{hp:26,atk:10,def:2,mov:5,rng:1,g:'钞',cls:'钞骑'},
+ liupi:{hp:46,atk:13,def:4,mov:5,rng:1,g:'辟',cls:'敌将',boss:1},
+ xlcav:{hp:36,atk:14,def:5,mov:6,rng:1,g:'凉',cls:'西凉骑'},
+ xlbow:{hp:26,atk:12,def:3,mov:5,rng:2,g:'弓',cls:'西凉弓骑'},
+ machao:{hp:82,atk:18,def:8,mov:7,rng:1,g:'超',cls:'锦马超',boss:1},
+};
+function makeUnit(o){return Object.assign({alive:true,acted:false,hookUsed:false,maxhp:o.hp},o);}
+function MXU(x,y){const p=G.pers.xu;return makeUnit({id:'xu',side:'P',name:'许褚',cls:'虎卫',g:'褚',x,y,hp:p.hp,atk:p.atk,def:p.def,mov:4,rng:1});}
+function MDW(x,y,side){side=side||'P';const p=G.pers.dw;return makeUnit({id:'dw',side,name:'典韦',cls:'护军',g:'韦',x,y,hp:p.hp,atk:p.atk,def:p.def,mov:4,rng:1});}
+function AL(o){return makeUnit(Object.assign({side:'P'},o));}
+function EN(kind,name,x,y){const s=ES[kind];return makeUnit({side:'E',name,cls:s.cls,g:s.g,x,y,hp:s.hp,atk:s.atk,def:s.def,mov:s.mov,rng:s.rng,boss:s.boss?1:0});}
+const GUARD=(x,y)=>AL({name:'虎卫士',g:'卫',cls:'虎卫',x,y,hp:34,atk:12,def:5,mov:4,rng:1});
+
+const M0=[
+"############","#....f.....#","#.rr.r.f...#","#.rV.......#","#.rr.r..f..#",
+"#..........#","#..f....r..#","#..........#","############"];
+const M1=[
+"############","#...f......#","#.##....##.#","#.#..f...#.#","#.#......#.#",
+"#....##....#","#.f..##..f.#","#..........#","############"];
+const M2=[
+"#############","#....BBB....#","#.r..BBB..r.#","#.r...g...r.#","#...........#",
+"#..f.....f..#","#...........#","#...........#","#############"];
+const M3=[
+"#############","#.ff.....ff.#","#...........#","#..f.....f..#","#...........#",
+"#..f.....f..#","#...........#","#.ff.....ff.#","#############"];
+const M4=[
+"#############","#.......#ww.#","#.f.....#ww.#","#.......#ww.#","#.......WWW.#",
+"#.......#ww.#","#..f....#ww.#","#.......#ww.#","#############"];
+
+const BATTLES={
+ b0:{name:'序幕 · 葛陂守乡',obj:'讨灭黄巾余党，斩贼酋何曼',map:M0,
+   units:()=>[MXU(4,5),MDW(6,4),
+     AL({name:'乡勇',g:'众',cls:'乡勇',x:2,y:5,hp:26,atk:9,def:3,mov:4,rng:1}),
+     AL({name:'乡勇',g:'众',cls:'乡勇',x:4,y:6,hp:26,atk:9,def:3,mov:4,rng:1}),
+     EN('zband','贼兵',9,2),EN('zband','贼兵',10,4),EN('zband','贼兵',9,6),
+     EN('zband','贼兵',8,1),EN('zband','贼兵',7,7),EN('zboss','何曼',10,2)]},
+ b1:{name:'第一章 · 朗山破伏',obj:'破伏兵，讨敌将张先',map:M1,
+   units:()=>[MXU(3,7),MDW(5,7),
+     AL({name:'曹军骑兵',g:'骑',cls:'骑兵',x:7,y:7,hp:32,atk:12,def:4,mov:6,rng:1}),
+     AL({name:'曹军骑兵',g:'骑',cls:'骑兵',x:4,y:6,hp:32,atk:12,def:4,mov:6,rng:1}),
+     EN('spear','张军枪兵',1,2),EN('spear','张军枪兵',3,3),EN('spear','张军枪兵',6,3),
+     EN('bow','张军弓兵',8,3),EN('cav','张军骑兵',10,3),EN('cav','张军骑兵',9,6),
+     EN('spear','张军枪兵',3,5),EN('zhangxian','张先',6,1)]},
+ b2:{name:'第二章 · 宛城夜袭',obj:'讨胡车儿，破夜围 ｜ 隐藏目标：保住典韦',map:M2,night:true,win:'boss',
+   units:()=>{
+     const dw=MDW(6,3,'A');dw.hook='典韦：「吾双戟何在！戟不返，吾不返！」';
+     return [MXU(2,7),GUARD(3,7),GUARD(4,7),dw,
+     EN('wan','叛军',5,3),EN('wan','叛军',7,3),EN('wan','叛军',6,4),
+     EN('wan','叛军',3,4),EN('wan','叛军',9,4),EN('wan','叛军',4,6),
+     EN('wan','叛军',8,6),EN('huche','胡车儿',6,5)];}},
+ b3:{name:'第三章 · 官渡护粮',obj:'护住粮车，击破刘辟（粮车尽失则败）',map:M3,
+   lose:()=>{const g=BT.units.filter(u=>u.id&&u.id.indexOf('gr')===0);return g.length&&g.every(u=>!u.alive)?'粮车尽失，军心动摇':'';},
+   units:()=>{const arr=[MXU(5,4)];if(G.f.dianwei!==false)arr.push(MDW(6,4));
+     arr.push(AL({id:'gr1',name:'粮车',g:'粮',cls:'辎重',x:3,y:4,hp:60,atk:0,def:6,mov:0,rng:0}),
+       AL({id:'gr2',name:'粮车',g:'粮',cls:'辎重',x:4,y:4,hp:60,atk:0,def:6,mov:0,rng:0}),
+       GUARD(2,4),
+       EN('raider','袁军钞骑',9,1),EN('raider','袁军钞骑',10,2),EN('raider','袁军钞骑',11,2),
+       EN('raider','袁军钞骑',11,5),EN('raider','袁军钞骑',10,6),EN('raider','袁军钞骑',9,6),
+       EN('raider','袁军钞骑',8,7),EN('liupi','刘辟',11,4));return arr;}},
+ b4:{name:'终章 · 渭水护主',obj:'击破西凉军 ｜ 护曹公登舟渡河',map:M4,
+   lose:()=>{const c=BT.units.find(u=>u.id==='cc');return c&&!c.alive&&!c.boarded?'曹公遇险！':'';},
+   units:()=>[MXU(7,4),GUARD(5,4),GUARD(6,5),
+     AL({id:'cc',side:'A',name:'曹操',g:'操',cls:'丞相',x:4,y:4,hp:30,atk:6,def:3,mov:4,rng:1,esc:[11,4]}),
+     EN('xlcav','西凉骑',1,1),EN('xlcav','西凉骑',3,3),EN('xlcav','西凉骑',2,6),
+     EN('xlcav','西凉骑',4,7),EN('xlbow','西凉弓骑',5,2),EN('xlcav','西凉骑',5,6),
+     EN('machao','马超',2,2)]},
+};
+
+let BT=null;
+function startBattle(id,onEnd){
+  const cfg=BATTLES[id];G.f.cur=id;
+  BT={id,cfg,grid:cfg.map.map(r=>r.split('')),H:cfg.map.length,W:cfg.map[0].length,
+    units:cfg.units(),turn:0,phase:'P',mode:'idle',busy:false,over:false,onEnd,
+    chips:{},tileEls:{},sel:null,prev:null,reach:null,targets:null};
+  renderBattle();
+  show('scr-battle');
+  fitMap();
+  introSplash(cfg,()=>startPlayer());
+}
+function renderBattle(){
+  $('#bName').textContent=BT.cfg.name;$('#bObj').textContent=BT.cfg.obj;
+  $('#blog').innerHTML='';$('#fx').innerHTML='';
+  const map=$('#bmap');map.innerHTML='';map.className=BT.cfg.night?'night':'';
+  map.style.gridTemplateColumns='repeat('+BT.W+','+CELL+'px)';
+  for(let y=0;y<BT.H;y++)for(let x=0;x<BT.W;x++){
+    const ch=BT.grid[y][x],t=TER[ch];
+    const d=document.createElement('div');
+    d.className='tile t-'+ch+((x+y)%2?' alt':'')+((x===11&&y===4)?' t-dock':'');
+    d.dataset.x=x;d.dataset.y=y;
+    if(t&&t.g)d.innerHTML='<span>'+t.g+'</span>';
+    map.appendChild(d);BT.tileEls[Key(x,y)]=d;
+  }
+  if(BT.cfg.night){const v=document.createElement('div');v.className='nightveil';map.appendChild(v);}
+  BT.units.forEach(u=>{
+    const c=document.createElement('div');
+    c.className='unit '+u.side+(u.boss?' boss':'');
+    c.style.left=u.x*CELL+'px';c.style.top=u.y*CELL+'px';
+    c.innerHTML='<div class="ring"></div><div class="glyph">'+u.g+'</div><div class="hp"><i></i></div>'
+      +(u.boss?'<div class="u-tag">'+u.name+'</div>':'');
+    $('#fx').appendChild(c);
+    u._cid=u.id||(u.name+u.x+u.y);BT.chips[u._cid]=c;
+    updateChip(u);
+  });
+  showSel(null);$('#terraInfo').textContent='——';
+  $('#btnWait').classList.add('hidden');$('#btnUndo').classList.add('hidden');
+  $('#btnEnd').disabled=false;
+  log('—— '+BT.cfg.name+' ——','key');log('目标：'+BT.cfg.obj);
+}
+function fitMap(){
+  if(!BT)return;
+  const wrap=$('#mapwrap'),sc=$('#mapScale');
+  const availW=wrap.clientWidth-30,availH=wrap.clientHeight-30;
+  const mw=BT.W*CELL,mh=BT.H*CELL;
+  let s=Math.min(availW/mw,availH/mh,1);
+  if(!(s>0.3))s=1;
+  sc.style.width=mw+'px';sc.style.height=mh+'px';sc.style.transform='scale('+s+')';
+}
+window.addEventListener('resize',fitMap);
+function unitAtXY(x,y){return BT.units.find(u=>u.alive&&u.x===x&&u.y===y)||null;}
+function unitAtK(k){const p=k.split(',').map(Number);return unitAtXY(p[0],p[1]);}
+function chipOf(u){return BT.chips[u._cid];}
+function updateChip(u){const c=chipOf(u);if(!c)return;
+  const pct=Math.max(0,u.hp/u.maxhp*100);const bar=c.querySelector('.hp i');
+  bar.style.width=pct+'%';bar.className=pct<30?'low':pct<60?'mid':'';}
+function log(msg,cls){const d=document.createElement('div');if(cls)d.className=cls;
+  d.textContent=msg;const b=$('#blog');b.appendChild(d);b.scrollTop=b.scrollHeight;
+  while(b.children.length>40)b.firstChild.remove();}
+
+function reachMap(u){
+  const dist={};dist[Key(u.x,u.y)]=0;let pq=[[0,u.x,u.y]];
+  while(pq.length){pq.sort((a,b)=>a[0]-b[0]);const it=pq.shift(),c=it[0],x=it[1],y=it[2];
+    if(c>dist[Key(x,y)])continue;
+    for(const dd of DIRS){const nx=x+dd[0],ny=y+dd[1];
+      if(nx<0||ny<0||nx>=BT.W||ny>=BT.H)continue;
+      const t=TER[BT.grid[ny][nx]];if(!t.p)continue;
+      const occ=unitAtXY(nx,ny);
+      if(occ&&occ!==u&&((occ.side==='E')!==(u.side==='E')))continue;
+      const nc=c+t.c;if(nc>u.mov)continue;const k=Key(nx,ny);
+      if(dist[k]===undefined||nc<dist[k]){dist[k]=nc;pq.push([nc,nx,ny]);}}}
+  return dist;
+}
+function dfield(sources){
+  const dist={};let pq=[];
+  for(const s of sources){dist[Key(s.x,s.y)]=0;pq.push([0,s.x,s.y]);}
+  while(pq.length){pq.sort((a,b)=>a[0]-b[0]);const it=pq.shift(),c=it[0],x=it[1],y=it[2];
+    if(c>dist[Key(x,y)])continue;
+    for(const dd of DIRS){const nx=x+dd[0],ny=y+dd[1];
+      if(nx<0||ny<0||nx>=BT.W||ny>=BT.H)continue;
+      const t=TER[BT.grid[ny][nx]];if(!t.p)continue;
+      const nc=c+t.c,k=Key(nx,ny);
+      if(dist[k]===undefined||nc<dist[k]){dist[k]=nc;pq.push([nc,nx,ny]);}}}
+  return dist;
+}
+function pickTarget(u,x,y,foes){
+  const c=foes.filter(f=>Math.abs(f.x-x)+Math.abs(f.y-y)<=u.rng);
+  if(!c.length)return null;
+  c.sort((a,b)=>a.hp-b.hp);return c[0];
+}
+function moveUnit(u,x,y){u.x=x;u.y=y;const c=chipOf(u);
+  if(c){c.style.left=x*CELL+'px';c.style.top=y*CELL+'px';}}
+function popup(x,y,txt,cls){const d=document.createElement('div');d.className='pop '+(cls||'');
+  d.textContent=txt;d.style.left=(x*CELL+CELL/2)+'px';d.style.top=(y*CELL)+'px';
+  $('#fx').appendChild(d);setTimeout(()=>d.remove(),1000);}
+function shakeMap(){const w=$('#mapwrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}
+
+function banner(txt){const b=$('#phaseBanner');b.textContent=txt;
+  b.classList.remove('go');void b.offsetWidth;b.classList.add('go');}
+function introSplash(cfg,cb){const s=$('#battleSplash');s.classList.remove('lose');s.classList.add('on');
+  s.querySelector('.s1').textContent=cfg.name;s.querySelector('.s2').textContent=cfg.obj;
+  s.querySelector('.s3').textContent=cfg.night?'—— 夜战 · 视线受阻，火光为号 ——':'';
+  SFX.ui();setTimeout(()=>{s.classList.remove('on');cb();},2100);}
+function resultSplash(txt,win){const s=$('#battleSplash');
+  s.className='on res '+(win?'':'lose');s.querySelector('.s1').textContent=txt;
+  s.querySelector('.s2').textContent=win?'敌军溃败':'胜败乃兵家常事';s.querySelector('.s3').textContent='';}
+function hideSplash(){$('#battleSplash').classList.remove('on');}
+
+function startPlayer(){
+  if(BT.over)return;
+  BT.turn++;BT.phase='P';BT.mode='idle';BT.busy=false;
+  BT.units.forEach(u=>{if(u.side==='P'){u.acted=false;const c=chipOf(u);if(c)c.classList.remove('acted');}});
+  updateHUD();banner('我军行动 · 第'+cn(BT.turn)+'回合');SFX.ui();
+}
+function updateHUD(){$('#bTurn').textContent=cn(BT.turn);
+  $('#bPhase').textContent=BT.phase==='P'?'我军行动':(BT.phase==='E'?'敌军行动':'友军行动');
+  $('#btnEnd').disabled=BT.phase!=='P';}
+function endPlayerPhase(){
+  if(BT.over||BT.phase!=='P')return;
+  BT.phase='ally';
+  clearSel();BT.mode='busy';updateHUD();
+  (async()=>{await allyPhase();if(BT.over)return;await enemyPhase();})();
+}
+async function allyPhase(){
+  for(const u of BT.units){
+    if(BT.over)return;
+    if(u.side==='A'&&u.alive){
+      if(u.esc)await escAct(u);else if(u.atk>0&&u.mov>0)await aiAct(u);
+      await sleep(140);}}
+}
+async function enemyPhase(){
+  if(BT.over)return;BT.phase='E';updateHUD();banner('敌军行动');await sleep(620);
+  for(const u of BT.units){
+    if(BT.over)return;
+    if(u.side==='E'&&u.alive){await aiAct(u);await sleep(150);}}
+  startPlayer();
+}
+async function aiAct(u){
+  if(u.atk<=0&&u.mov<=0)return;
+  const foes=BT.units.filter(v=>v.alive&&((u.side==='E')!==(v.side==='E')));
+  if(!foes.length)return;
+  let t=u.atk>0?pickTarget(u,u.x,u.y,foes):null;
+  if(!t&&u.mov>0){
+    const R=reachMap(u),F=dfield(foes);let bk=null,bs=Infinity;
+    for(const k in R){ if(unitAtK(k))continue;const fd=F[k];if(fd===undefined)continue;
+      const p=k.split(',').map(Number);
+      const sc=fd*10-(TER[BT.grid[p[1]][p[0]]].d||0);
+      if(sc<bs){bs=sc;bk=k;}}
+    if(bk){const p=bk.split(',').map(Number);
+      if(Key(p[0],p[1])!==Key(u.x,u.y)){moveUnit(u,p[0],p[1]);await sleep(260);}}
+    t=u.atk>0?pickTarget(u,u.x,u.y,foes):null;}
+  if(t){await combat(u,t);}
+}
+async function escAct(u){
+  const e=u.esc;
+  if(u.x===e[0]&&u.y===e[1]){board(u);return;}
+  const R=reachMap(u),F=dfield([{x:e[0],y:e[1]}]);let bk=null,bs=Infinity;
+  for(const k in R){if(unitAtK(k))continue;const fd=F[k];if(fd===undefined)continue;
+    if(fd<bs){bs=fd;bk=k;}}
+  if(bk){const p=bk.split(',').map(Number);moveUnit(u,p[0],p[1]);await sleep(300);
+    if(u.x===e[0]&&u.y===e[1])board(u);}
+}
+function board(u){
+  u.alive=false;u.boarded=true;
+  const c=chipOf(u);if(c)c.classList.add('dead');
+  bigToast('曹公登舟渡河！');log('曹公登舟，渡北岸而去！','good');
+  const xu=BT.units.find(v=>v.id==='xu');
+  if(xu){xu.def+=3;updateChip(xu);log('许褚左手举鞍蔽箭，防御 +3！','key');}
+  SFX.win();checkEnd();
+}
+async function combat(a,d){
+  BT.busy=true;
+  await strike(a,d,false);
+  if(!BT.over&&d.alive&&a.alive&&d.atk>0&&Math.abs(a.x-d.x)+Math.abs(a.y-d.y)<=d.rng){
+    await sleep(260);await strike(d,a,true);}
+  BT.busy=false;checkEnd();
+}
+async function strike(a,d,counter){
+  const ca=chipOf(a),cd=chipOf(d);
+  if(ca)ca.classList.add('lunge');
+  const ter=TER[BT.grid[d.y][d.x]];
+  let dmg=Math.max(1,Math.round((a.atk-(d.def+(ter.d||0)))*rnd(.9,1.1)));
+  const crit=Math.random()<.12;if(crit)dmg=Math.round(dmg*1.6);
+  d.hp=Math.max(0,d.hp-dmg);
+  (crit?SFX.crit:SFX.atk)();
+  if(cd){cd.classList.add('hurt');setTimeout(()=>cd.classList.remove('hurt'),220);}
+  popup(d.x,d.y,'-'+dmg,crit?'crit':'');
+  if(crit)shakeMap();
+  updateChip(d);
+  log(a.name+(counter?' 反击，对 ':' 攻击，对 ')+d.name+' 造成 '+dmg+' 伤害'+(crit?'（会心！）':''),counter?'bad':'');
+  await sleep(430);
+  if(ca)ca.classList.remove('lunge');
+  if(d.hp<=0)kill(d);
+  else if(d.hook&&!d.hookUsed){d.hookUsed=true;bigToast(d.hook);log(d.hook,'key');}
+}
+function kill(u){
+  u.alive=false;
+  if(u.side==='E'){G.f.kills++;log(u.name+' 被讨取！','good');
+    if(u.boss)bigToast(u.name+' 讨取！');}
+  else log(u.name+' 倒下了……','bad');
+  if(u.id==='dw'&&BT.id==='b2'){bigToast('典韦 战死！');}
+  SFX.die();
+  const c=chipOf(u);if(c)c.classList.add('dead');
+  setTimeout(()=>{const c2=chipOf(u);if(c2)c2.remove();},700);
+}
+function checkEnd(){
+  if(BT.over)return;
+  const xu=BT.units.find(u=>u.id==='xu');
+  if(xu&&!xu.alive)return endBattle(false);
+  if(BT.cfg.lose){const r=BT.cfg.lose();if(r)return endBattle(false,r);}
+  if(BT.cfg.win==='boss'){const b=BT.units.find(u=>u.boss);if(b&&!b.alive)return endBattle(true);}
+  if(!BT.units.some(u=>u.side==='E'&&u.alive))return endBattle(true);
+}
+async function endBattle(win,msg){
+  BT.over=true;BT.mode='none';clearSel();
+  if(win){
+    if(BT.id==='b2'){const dw=BT.units.find(u=>u.id==='dw');G.f.dianwei=!!(dw&&dw.alive);
+      toast(G.f.dianwei?'典韦存活！IF 之路已开启':'典韦战死……宛城之火，长留此夜');}
+    SFX.win();resultSplash('胜 利',true);log('—— 战斗胜利 ——','good');
+  }else{SFX.lose();resultSplash(msg?'败 北 · '+msg:'败 北',false);}
+  await sleep(1900);hideSplash();BT.onEnd(win);
+}
+
+/* —— 玩家操作 —— */
+$('#bmap').addEventListener('click',e=>{
+  const t=e.target.closest('.tile');if(!t||!BT||BT.over||BT.busy||BT.phase!=='P')return;
+  const x=+t.dataset.x,y=+t.dataset.y;onTileClick(x,y);
+});
+$('#bmap').addEventListener('mousemove',e=>{
+  if(!BT)return;const t=e.target.closest('.tile');
+  const tip=$('#tip');
+  if(!t){$('#terraInfo').textContent='——';tip.classList.add('hidden');return;}
+  const x=+t.dataset.x,y=+t.dataset.y,tr=TER[BT.grid[y][x]];
+  $('#terraInfo').innerHTML=tr.n+' · 防御 +'+(tr.d||0)+(tr.p?'':' · 不可通行');
+  if((BT.mode==='act'||BT.mode==='move')&&BT.sel){
+    const u=unitAtXY(x,y);
+    if(u&&u.side==='E'&&BT.targets&&BT.targets.has(u._cid)){
+      let dm=Math.max(1,Math.round(BT.sel.atk-(u.def+(tr.d||0))));
+      tip.textContent='预估伤害 ~'+dm;tip.classList.remove('hidden');
+      tip.style.left=(t.offsetLeft+CELL/2)+'px';tip.style.top=t.offsetTop+'px';return;}
+  }
+  tip.classList.add('hidden');
+});
+/* 标记当前位置即可打击之敌（红圈） */
+function markCurTargets(u){
+  BT.targets=new Set();
+  BT.units.filter(v=>v.alive&&v.side==='E'&&Math.abs(v.x-u.x)+Math.abs(v.y-u.y)<=u.rng)
+    .forEach(v=>{BT.targets.add(v._cid);chipOf(v).classList.add('target');});
+}
+function onTileClick(x,y){
+  const u=unitAtXY(x,y);
+  if(BT.mode==='idle'||BT.mode==='move'){
+    if(u&&u.side==='P'&&!u.acted){
+      if(BT.sel!==u){selectUnit(u);}
+      else if(BT.mode==='move'){actInPlace();}  /* 点击自己脚下：原地攻击/待机 */
+      return;
+    }
+  }
+  if(BT.mode==='move'){
+    /* 未移动也可攻击：射程内红圈敌军直接点击出手 */
+    if(u&&u.side==='E'&&BT.targets&&BT.targets.has(u._cid)){doAttack(BT.sel,u);return;}
+    if(BT.reach&&BT.reach[Key(x,y)]!==undefined&&!u){doMove(x,y);return;}
+    clearSel();return;
+  }
+  if(BT.mode==='act'){
+    if(u&&u.side==='E'&&BT.targets&&BT.targets.has(u._cid)){doAttack(BT.sel,u);return;}
+  }
+}
+function selectUnit(u){
+  clearSel();BT.sel=u;BT.mode='move';BT.prev=null;
+  chipOf(u).classList.add('sel');SFX.sel();
+  BT.reach=reachMap(u);
+  for(const k in BT.reach){ if(!unitAtK(k)){const el=BT.tileEls[k];if(el)el.classList.add('hl-mv');}}
+  markCurTargets(u);
+  $('#btnWait').classList.remove('hidden');
+  showSel(u);
+}
+/* 原地进入攻击状态（不移动） */
+function actInPlace(){
+  const u=BT.sel;if(!u)return;
+  document.querySelectorAll('.tile.hl-mv').forEach(t=>t.classList.remove('hl-mv'));
+  BT.prev={x:u.x,y:u.y};
+  BT.mode='act';
+  $('#btnUndo').classList.remove('hidden');
+  if(!BT.targets||!BT.targets.size)log(u.name+' 原地戒备：四周无敌可击，可待机。');
+}
+function clearSel(){
+  if(BT&&BT.sel){const c=chipOf(BT.sel);if(c)c.classList.remove('sel');}
+  if(BT){BT.sel=null;BT.mode='idle';BT.prev=null;
+    for(const id in BT.chips)BT.chips[id].classList.remove('target');
+    BT.targets=null;}
+  document.querySelectorAll('.tile.hl-mv').forEach(t=>t.classList.remove('hl-mv'));
+  $('#btnWait').classList.add('hidden');$('#btnUndo').classList.add('hidden');
+  $('#tip').classList.add('hidden');
+}
+function doMove(x,y){
+  const u=BT.sel;BT.prev={x:u.x,y:u.y};
+  document.querySelectorAll('.tile.hl-mv').forEach(t=>t.classList.remove('hl-mv'));
+  moveUnit(u,x,y);SFX.mov();BT.mode='act';
+  const foes=BT.units.filter(v=>v.alive&&v.side==='E'&&Math.abs(v.x-x)+Math.abs(v.y-y)<=u.rng);
+  BT.targets=new Set(foes.map(f=>f._cid));
+  foes.forEach(f=>chipOf(f).classList.add('target'));
+  $('#btnWait').classList.remove('hidden');$('#btnUndo').classList.remove('hidden');
+  if(!foes.length)log(u.name+' 四周无敌可击，可待机。');
+}
+function undoMove(){
+  const u=BT.sel;if(!u||!BT.prev)return;
+  for(const id in BT.chips)BT.chips[id].classList.remove('target');
+  moveUnit(u,BT.prev.x,BT.prev.y);BT.prev=null;
+  BT.mode='move';BT.reach=reachMap(u);
+  for(const k in BT.reach){if(!unitAtK(k)){const el=BT.tileEls[k];if(el)el.classList.add('hl-mv');}}
+  markCurTargets(u);
+  $('#btnUndo').classList.add('hidden');SFX.ui();
+}
+function waitUnit(){
+  const u=BT.sel;if(!u)return;
+  u.acted=true;const c=chipOf(u);if(c)c.classList.add('acted');
+  clearSel();checkAutoEnd();
+}
+async function doAttack(a,d){
+  clearSel();
+  await combat(a,d);
+  if(!BT||BT.over)return;
+  a.acted=true;const c=chipOf(a);if(c)c.classList.add('acted');
+  checkAutoEnd();
+}
+function checkAutoEnd(){
+  if(!BT||BT.phase!=='P'||BT.over)return;
+  const ps=BT.units.filter(u=>u.side==='P'&&u.alive);
+  if(ps.length&&ps.every(u=>u.acted))setTimeout(()=>{if(BT&&BT.phase==='P'&&!BT.over)endPlayerPhase();},380);
+}
+$('#btnWait').onclick=()=>{if(BT.mode==='act'||BT.mode==='move')waitUnit();};
+$('#btnUndo').onclick=()=>{if(BT.mode==='act')undoMove();};
+$('#btnEnd').onclick=()=>{if(BT&&!BT.over&&!BT.busy&&BT.phase==='P'){SFX.ui();endPlayerPhase();}};
+function showSel(u){
+  const p=$('#unitPanel');
+  if(!u){p.innerHTML='<h4>武将</h4><div style="color:#7d7663">点击我军棋子查看</div>';return;}
+  const pct=Math.max(0,Math.round(u.hp/u.maxhp*100));
+  p.innerHTML='<h4>武将</h4><div class="up-name">'+u.name+'</div><div class="up-cls">'+u.cls+' · '+(u.side==='E'?'敌军':u.side==='A'?'友军':'我军')+'</div>'
+   +'<div class="bigbar"><i style="width:'+pct+'%"></i></div>'
+   +'<div class="stat-row"><span>兵力</span><b>'+u.hp+' / '+u.maxhp+'</b></div>'
+   +'<div class="stat-row"><span>攻击 / 防御</span><b>'+u.atk+' / '+u.def+'</b></div>'
+   +'<div class="stat-row"><span>移动 / 射程</span><b>'+u.mov+' / '+u.rng+'</b></div>';
+}
+
+/* ============ 结局 ============ */
+const ENDS={
+ twin:{tag:'结局 · IF',title:'双虎护魏',ps:[
+  '后世的史官常常搁笔而叹：宛城那一夜的火，只在一段传说里，没有烧到人。',
+  '那一夜没有失去双戟的男人，后来每次重新磨戟，都要说一句：「戟可失，人不可失。」',
+  '渭水岸边，马超望见二虎之旗，勒马良久，退兵三十里。曹操在舟中大笑：「孤有二虎，何忧天下！」',
+  '许多年后，洛阳宫门前，两位老将并立。鬓已如霜，腰背仍似铁铸。',
+  '年轻卫士问：二位将军，当年从军是哪一年？二人相视一笑，没有答。',
+  '答案在许县葛陂，在那一碗还温着的酒里。',
+  '【隐藏结局达成：二虎践初逢之约，一个也不曾少。】']},
+ marquis:{tag:'结局 · 真',title:'忠勇壮侯',ps:[
+  '曹操柩前，许褚号泣呕血，声塞于道。',
+  '文帝践祚，念其忠勤，封万岁乡侯，迁武卫将军，掌宫禁宿卫——魏之虎卫，自此而始。',
+  '殿中尝有人问：将军今守何物？许褚良久，曰：「昔守一人，今守一国。守同，心亦同。」',
+  '薨，谥曰壮侯。谥法：武而不遂曰壮，名与守之曰壮。',
+  '史官之笔极简：「许褚，字仲康，谯国人。力绝，性忠谨。号曰虎痴。」——唯其简，故传千载。']},
+ field:{tag:'结局 · 隐',title:'解甲归田',ps:[
+  '凯旋之日，许褚递上一封很短的表。文甚拙：「臣，葛陂人也。天下既定，愿归田亩。」',
+  '帝览之良久，许之，赐金帛。许褚尽散于旧部，一钱不携。',
+  '葛陂的人看见那个八尺的汉子回来了。他掘堑、种田，丰年在村口温酒，招过客共饮。',
+  '有远客问：将军平生何事？他举碗，只答一句：「莫使持锄之手，复使枪。」',
+  '后来葛陂有祠，不祀虎，祀一锄。祠前春草，年年自青。']},
+ name:{tag:'结局 · 常',title:'虎痴之名',ps:[
+  '天下三分，战火渐歇。许褚仍立在宫门之下。',
+  '有人问他的功，他说不出；有人问他的官，他记不全；有人问他的名，他说：「虎痴。」',
+  '世间将星无数，而百姓记住的，往往只有这一个字——痴。',
+  '痴者不计利，痴者不畏死，痴者以一人之诺，守一生风雪。']},
+ fall:{tag:'结局 · 败',title:'虎落平川',ps:[
+  '战场的鼓角歇了，虎痴倒在了平川之上。他最后的视线里，有葛陂的方向。',
+  '——也许，还有别的路可以走。']},
+};
+const END_ORDER=['twin','marquis','field','name','fall'];
+function computeEnding(){
+  if(G.f.dianwei===true)return 'twin';
+  if(G.f.final==='B'||G.f.nian>=3)return 'field';
+  if(G.f.zhong>=5)return 'marquis';
+  return 'name';
+}
+function showEnding(id){
+  saveEnd(id);G.inGame=false;
+  const e=ENDS[id];
+  $('#endCard').innerHTML=
+    '<div class="end-tag">'+e.tag+'</div><h1 class="end-title">'+e.title+'</h1><div class="end-seal">许褚传</div>'
+    +'<div class="end-body">'+e.ps.map(p=>'<p>'+p+'</p>').join('')+'</div>'
+    +'<div class="end-stats">斩敌 '+G.f.kills+' · 忠义 '+G.f.zhong+' · 仁心 '+G.f.nian
+    +' · 典韦：'+(G.f.dianwei===false?'战死于宛城':'与君同存')
+    +' · 结局收集 '+loadEnds().length+'/5</div>'
+    +'<div class="end-actions"><button id="eRetry">再 起 一 局</button><button class="alt" id="eTitle">回 到 标 题</button></div>';
+  show('scr-end');SFX.win();
+  $('#eRetry').onclick=()=>startNew();
+  $('#eTitle').onclick=()=>{refreshTitle();show('scr-title');};
+}
+function gameOver(){
+  saveEnd('fall');
+  const e=ENDS.fall;
+  $('#overCard').innerHTML=
+    '<div class="end-tag">'+e.tag+'</div><h1 class="end-title">'+e.title+'</h1><div class="end-seal">败</div>'
+    +'<div class="end-body">'+e.ps.map(p=>'<p>'+p+'</p>').join('')
+    +'<p style="margin-top:8px;color:#e8b45a">（败于此役：'+BATTLES[G.f.cur].name+'）</p></div>'
+    +'<div class="end-actions"><button id="oRetry">再 战 此 役</button><button class="alt" id="oNew">重 回 序 幕</button></div>';
+  show('scr-over');SFX.lose();
+  $('#oRetry').onclick=()=>{startBattle(G.retry.id,G.retry.done);};
+  $('#oNew').onclick=()=>startNew();
+}
+
+/* ============ 标题 / 军议 / 指南 ============ */
+function openModal(html){$('#modalBody').innerHTML=html;$('#modal').classList.add('on');}
+function closeModal(){$('#modal').classList.remove('on');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+function refreshTitle(){
+  const a=readSave(0);const btn=$('#btnContinue');
+  if(a){btn.classList.remove('hidden');btn.textContent='续 战 · '+esc(a.label);}
+  else btn.classList.add('hidden');
+  refreshCount();
+}
+$('#btnContinue').onclick=()=>{SFX.ui();loadSave(readSave(0));};
+$('#btnStart').onclick=()=>{SFX.ui();startNew();};
+$('#btnSaves').onclick=()=>{SFX.ui();openSavesUI();};
+function openFieldMenu(){
+  openModal('<button class="m-close" id="mcF">✕</button><h2>军议</h2>'
+   +'<div class="fmenu"><button id="fmSave">存档 ／ 读档</button><button id="fmTitle">回到标题（进度已自动保存）</button></div>');
+  $('#mcF').onclick=closeModal;
+  $('#fmSave').onclick=()=>{SFX.ui();openSavesUI();};
+  $('#fmTitle').onclick=()=>{SFX.ui();if(BT)BT.over=true;abortDialogue();closeModal();G.inGame=false;refreshTitle();show('scr-title');};
+}
+$('#dlgMenu').onclick=e=>{e.stopPropagation();openFieldMenu();};
+$('#bMenu').onclick=()=>openFieldMenu();
+$('#btnHelp').onclick=()=>{SFX.ui();openModal(
+ '<button class="m-close" id="mc1">✕</button><h2>战法指南</h2><ul>'
+ +'<li><b>回合制</b>：我军行动时，点击我军棋子 → 蓝色格内点击移动 → 点击红圈敌军攻击。</li>'
+ +'<li><b>原地攻击</b>：选中棋子后，射程内的敌军立即显示红圈，可不移动直接点击攻击；点击自己脚下则原地待机/攻击。</li>'
+ +'<li><b>地形</b>：森林 防御+2（耗2移动）、营舍+3、土垒山地不可行、浅濑耗2移动。</li>'
+ +'<li><b>反击</b>：被击者若存活且攻击者在其射程内，将反击。</li>'
+ +'<li><b>会心</b>：约一成概率，伤害大增。</li>'
+ +'<li><b>存档</b>：每章节自动存档；战斗中点「军议」可手动存入三个存档位。存档点位于章节开始处。</li>'
+ +'<li><b>败北</b>：许褚战死则败；部分战役另有败因（粮车、曹公）。</li>'
+ +'<li><b>结局</b>：共 5 种。你的三次关键抉择与宛城之战的表现，决定虎的归途——其中藏有一条 IF 线。</li></ul>');
+ $('#mc1').onclick=closeModal;};
+$('#btnEnds').onclick=()=>{SFX.ui();const got=loadEnds();
+  openModal('<button class="m-close" id="mc2">✕</button><h2>结局收集 · '+got.length+'/5</h2>'
+   +END_ORDER.map(id=>{const e=ENDS[id],ok=got.includes(id);
+     return '<div class="m-row'+(ok?'':' locked')+'"><b>'+(ok?e.title:'？？？')+'</b><span class="tag">'+e.tag+'</span></div>';}).join('')
+   +'<p style="margin-top:10px;font-size:12px;color:#7a6a48">提示：宛城之夜，动作要快；天下定了，想要什么，想清楚再答。</p>');
+ $('#mc2').onclick=closeModal;};
+
+refreshTitle();
+</script>
+</body>
+</html>
